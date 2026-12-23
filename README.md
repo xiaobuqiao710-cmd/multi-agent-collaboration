@@ -1,41 +1,27 @@
 # 多智能体协作
 
-**多一个 Agent，能帮我发现哪一个原本会漏掉的错误？**
+我做过两次很简单的试验。第一次，两周的任务用了同一个标题，第二周读到了第一周的报告。第二次，一份法律草稿把分析结论写反了，引注一个没变，质检也就放行了。
 
-做马克一号时，我关心任务离开原来的对话后，别人怎么接手。做法律检索时，我关心一篇写得很完整的意见书，有没有把材料的意思写反。把两个项目放在一起看，我发现它们有一个共同的盲点。
+现在我把这两个问题分开看。**长期助手要跟得上事情的变化，专业复核要说得清每句话的依据。**
 
-| 我故意做的改动 | 系统给出的结果 | 还得查什么 |
+## [Superagent · 为什么我停掉了一个插件，却更看好这个方向](notes/superagent.md)
+
+一件事交出去几天，最怕旧材料还在起作用，又没人说清楚哪一步等着我。结合 DeepSeek 的研究原型和一次同名工单实验，谈谈我希望助手什么时候继续做、什么时候停下来问。
+
+## [legal-agent · 法律复核 Skill](https://github.com/xiaobuqiao710-cmd/legal-agent)
+
+把检索、分析、写作和质检收进一个可复用的技能。从委托问题逐项查到草稿，再从成稿逐句回到原文。
+
+| 同一份初稿 | 原型质检 | Skill 的离线检查 |
 | --- | --- | --- |
-| 工单列出 `report.md`，但没写这个文件 | Mark One 显示 `ready` | 文件在哪一版工单里，能否打开 |
-| 法律初稿少写一节 | 质检要求重写，补齐后通过 | 缺漏能否稳定复现 |
-| 保留章节和材料编号，否定第一节原有结论 | 质检直接通过 | 写作有没有改变分析的原意，分析有没有依据 |
+| 未改动 | 通过 | 所给字段一致 |
+| 少写一节 | 打回，补齐后通过 | 标出漏掉的争点 |
+| 保留引注，否定原有结论 | 通过 | 标出结论变化，交回复核 |
 
-这些是固定版本上的本地对照。第一项模拟宿主，后两项运行仓库里的规则程序。**[看实验和复现步骤](experiments/README.md)**
-
-## 两个项目，各留一个问题
-
-### [Mark One · 马克一号](https://github.com/xiaobuqiao710-cmd/mark-one)
-
-暂停扩展通用编排功能。保留 DeepSeek Harness 插件、工单目录和看板。下一次需要改代码时，先试同名周报能否各自保留证据，换人接手后能否辨认最新交付。
-
-### [legal-agent · 法律检索与复核](https://github.com/xiaobuqiao710-cmd/legal-agent)
-
-继续做小范围实验。当前四个角色都是本地规则函数。把同一份草稿交给简单规则和独立复核者，比较谁能找出引用正确、论证失真的段落。规则已经能查出的错误，没必要每次再请模型读一遍。
+[查看复现步骤](experiments/README.md) · [打开技能说明](https://github.com/xiaobuqiao710-cmd/legal-agent/blob/main/skills/legal-agent/SKILL.md)
 
 ## 使用手记
 
-- [为什么暂停做通用框架](notes/assessment.md) · 和 DeepSeek 原型、Claude Code、Codex、LangGraph 对照，写下继续投入的条件。
-- [蜂巢、工作树和常驻 Bot](notes/multi-agent-collaboration.md) · 什么时候用 DSH Go、Orca 和 DS Bot，什么时候留给一个人做。
-- [Personal Agent 手记 · dot、Muse 与 Grok Bot](notes/personal-agent.md) · 今天说过的话，明天哪些应当记住？哪些已经失效？附一组能直接试的跨日任务。
-
-## 取回两个项目
-
-`projects/` 用 Git 子模块锁定本次实验的源码，原仓库各自保留提交历史。下方命令会连同代码一起取回。只读笔记可以直接点上面的链接。
-
-```sh
-git clone --recurse-submodules https://github.com/xiaobuqiao710-cmd/multi-agent-collaboration.git
-cd multi-agent-collaboration
-node experiments/probes.mjs
-```
-
-记录于 2026 年 12 月。法律示例只用于检查程序行为，不能作为办案依据。
+- [Personal Agent · dot、Muse 与 Grok Bot](notes/personal-agent.md) · 用一场几次变更的读书会，观察助手能否保留有效安排、放下过期信息。
+- [DSH Go 蜂巢、Orca 与 DS Bot](notes/multi-agent-collaboration.md) · 我什么时候分工，什么时候只留一个主执行者。
+- [现成工具做到了哪一步](notes/assessment.md) · 和 DeepSeek 原型、Claude Code、Codex、LangGraph 的功能对照。

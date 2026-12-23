@@ -8,18 +8,18 @@
 
 | 参照 | 官方资料能确认什么 | 对我这两个项目的影响 |
 | --- | --- | --- |
-| [DeepSeek 的 DSH 研究原型](https://github.com/deepseek-ai/dsh-superagent-prototype#readme) | 针对单个 GitHub 仓库，按工作项分配会话和目录，有面板供人介入 | 这是 Mark One 直接参考的设计。我的取舍是把入口放到本地 DSH 里，用研究场景包组织材料，工单这一思路已有先例 |
+| [DeepSeek 的 DSH 研究原型](https://github.com/deepseek-ai/dsh-superagent-prototype#readme) | 针对单个 GitHub 仓库，按工作项分配会话和目录，有面板供人介入 | 我之前做过的工单插件直接参考了这个设计。现在更关心授权、接手和交付复核 |
 | [Claude Code Agent Teams](https://code.claude.com/docs/en/agent-teams) | 队友能共享任务列表、直接通信 | 一张多人任务板本身很难成为换工具的理由 |
 | [Codex 子智能体](https://learn.chatgpt.com/docs/agent-configuration/subagents) | 并行分派独立任务，汇总结果 | 为了让第二个会话读一遍代码，自己养一套调度器的成本太高 |
 | [LangGraph 持久化](https://docs.langchain.com/oss/python/langgraph/persistence) | 用检查点保存工作流状态，支持中断、人工介入和恢复 | 写下工作进度只是起点。我更在意接手的人能否辨认哪份材料仍有效 |
 
 这是按功能做的文档对照，没有给工具排热度或性能名次。[Google Research 的受控研究](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)也指出，可并行任务和强顺序依赖任务的结果不同。检索、分析、写作、质检前后相依，拆成四个角色本身不能证明能省时间。
 
-## 我会给两个项目不同的预算
+## 留下一套法律复核方法
 
-**Mark One 先保留为可复现的插件样本。** 它的好处很朴素，打开目录就能看到当时交代了什么。下一次有连续两周的同类任务，先用普通文件夹和一页交接说明，再用工单。让接手者不翻聊天记录，找出当前版本、证据、未完成事项。记录找错版本的次数和接手用时。如果工单没有减少错误或省下时间，保留样例，结束功能开发。
+通用工单插件已停止维护。我把值得保留的部分写进了 [Superagent 手记](superagent.md)。
 
-**legal-agent 只继续做复核。** 最值得保留的是失败样本、材料定位和可回放的质检意见。[这次的对照](../experiments/README.md)表明，程序能发现少写一节，却会放过写反的结论。原说明里关于「中文侧没有对应项目」的断言也撤回。有限的仓库检索无法证明市场空白。
+法律项目改成了 [legal-agent Skill](https://github.com/xiaobuqiao710-cmd/legal-agent)。[同稿对照](../experiments/README.md)里，旧质检漏掉的结论反转现在会触发提示。逐字比较只能找出变化，要判断一句话能不能从材料推出，还得查原文。
 
 下一轮先做一份小题集。每段都给原材料、分析、草稿和人工标记的出错位置，先藏起答案。用同一份输入比较三种做法。
 

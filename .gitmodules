@@ -1,6 +1,3 @@
-[submodule "projects/mark-one"]
-	path = projects/mark-one
-	url = https://github.com/xiaobuqiao710-cmd/mark-one.git
 [submodule "projects/legal-agent"]
 	path = projects/legal-agent
 	url = https://github.com/xiaobuqiao710-cmd/legal-agent.git

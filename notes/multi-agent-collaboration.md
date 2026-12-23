@@ -24,7 +24,7 @@
 
 **DS Bot 适合把反复出现的工作留给固定角色。** 比如让资料整理和结果复核长期各有一个 Bot，让具体项目的决策和待办留在项目群里。DS Bot 为同一 Bot 的群聊和私聊分别保留上下文，遇到跨聊天的任务，我会给出明确交接和原始材料的位置。[DS Bot 项目文档](https://github.com/Fei-Craft/DS-Bot#readme)
 
-**自己做 `mark-one` 时，我把交接写进工单目录。** 路由器派发工单，独立会话执行，计划、来源、报告、状态分别落盘。代码里给工单并发和自动续推设了上限，巡检只记录发现。这个项目让我更看重能否从文件接手、复跑和核对结果，尤其是在原会话结束以后。[mark-one 工单设计](https://github.com/xiaobuqiao710-cmd/mark-one#readme)
+**任务交接还要核对版本。** 我曾在本地模拟里连续派出两张同名周报，第二次读到了第一次留下的文件。现在我会把任务期次、证据日期和实际交付分开核对。[为什么我看好 Superagent](https://github.com/xiaobuqiao710-cmd/multi-agent-collaboration/blob/main/notes/superagent.md)
 
 ## 多智能体为什么容易过重
 
