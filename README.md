@@ -26,7 +26,7 @@
 
 - [为什么暂停做通用框架](notes/assessment.md) · 和 DeepSeek 原型、Claude Code、Codex、LangGraph 对照，写下继续投入的条件。
 - [蜂巢、工作树和常驻 Bot](notes/multi-agent-collaboration.md) · 什么时候用 DSH Go、Orca 和 DS Bot，什么时候留给一个人做。
-- [Personal Agent，先从 dot 说起](notes/personal-agent.md) · 今天说过的话，明天哪些应当记住？哪些已经失效？附一组能直接试的跨日任务。
+- [Personal Agent 手记 · dot、Muse 与 Grok Bot](notes/personal-agent.md) · 今天说过的话，明天哪些应当记住？哪些已经失效？附一组能直接试的跨日任务。
 
 ## 取回两个项目
 
